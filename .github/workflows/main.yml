@@ -29,3 +29,6 @@ jobs:
             core.info(`context.sha ${context.sha}`);
 
             return sha;
+
+  call:
+    uses: ./.github/workflows/foo.yml
