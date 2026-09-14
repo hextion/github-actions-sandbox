@@ -18,7 +18,7 @@ jobs:
       - name: Dispatch
         uses: actions/github-script@v9
         with:
-          github-token: ${{ secrets.GITHUB_TOKEN }}
+          github-token: ${{ secrets.PAT }}
           script: |
             await github.rest.actions.createWorkflowDispatch({
                 owner: context.repo.owner,
