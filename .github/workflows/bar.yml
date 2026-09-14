@@ -1,0 +1,27 @@
+name: bar
+
+on:
+  workflow_dispatch:
+    inputs:
+      param:
+        description: Some number
+        type: string
+
+concurrency:
+  group: ${{ github.workflow }}
+  cancel-in-progress: false
+  queue: max
+
+jobs:
+  payload:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Script
+        uses: actions/github-script@v9
+        with:
+          script: |
+            await new Promise((resolve) => {
+                setTimeout(resolve, 1000 * 10);
+            });
+
+            core.info(`param ${{ inputs.param }}`);
